@@ -1,0 +1,29 @@
+services:
+  astrbot:
+    image: docker.io/soulter/astrbot:latest
+    environment:
+      OSU_PREVIEW_API_URL: http://osu-previewer:3000/api/record_sync
+      OSU_PREVIEW_STATUS_URL: http://osu-previewer:3000/api/status
+    volumes:
+      - ./data:/AstrBot/data
+    depends_on:
+      osu-previewer:
+        condition: service_healthy
+    networks:
+      - astrbot_network
+
+  osu-previewer:
+    image: ghcr.io/zhao20060708/osu-preview-renderer:latest
+    restart: unless-stopped
+    volumes:
+      - osu_lazer_data:/root/.local/share/osu-development
+      - ./data/plugin_data/astrbot_plugin_osu_preview/beatmaps:/root/.local/share/osu/Downloads:Z
+      - ./custom-skins:/custom-skins:ro,Z
+    networks:
+      - astrbot_network
+
+networks:
+  astrbot_network:
+
+volumes:
+  osu_lazer_data:

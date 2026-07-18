@@ -1,0 +1,94 @@
+{
+  "default_ruleset": {
+    "type": "string",
+    "description": "默认游玩模式",
+    "options": ["mania", "osu", "taiko", "catch"],
+    "default": "mania",
+    "hint": "/preview 没有填写模式时使用。"
+  },
+  "default_difficulty": {
+    "type": "string",
+    "description": "默认难度名称",
+    "default": "",
+    "hint": "留空时使用谱面包中的第一个难度；支持部分名称匹配。"
+  },
+  "default_scroll_speed": {
+    "type": "int",
+    "description": "Mania 默认流速",
+    "default": 28,
+    "slider": {
+      "min": 1,
+      "max": 40,
+      "step": 1
+    },
+    "hint": "只对 osu!mania 生效，这是键位下落流速，不是视频倍速。"
+  },
+  "default_mods": {
+    "type": "string",
+    "description": "默认 MOD",
+    "default": "",
+    "hint": "只支持 EZ HR HD FL DT HT，例如 HDHR、HD,DT=1.25 或 HT=0.65。DT 可调 1.01-2.00x，HT 可调 0.50-0.99x，两者互斥。AT 自动演奏由渲染器强制启用。"
+  },
+  "default_skin": {
+    "type": "string",
+    "description": "自定义皮肤覆盖",
+    "default": "",
+    "hint": "留空时所有模式使用 lazer 内置 Argon。要更换皮肤，将 .osk 挂载到渲染容器的 /custom-skins，再填写皮肤名的一部分。"
+  },
+  "default_resolution": {
+    "type": "string",
+    "description": "默认视频分辨率",
+    "options": ["720p", "1080p"],
+    "default": "720p",
+    "hint": "720p 文件更小、对旧手机更友好；命令中可临时写 1080p。"
+  },
+  "default_fps": {
+    "type": "int",
+    "description": "默认视频帧率",
+    "options": [30, 60],
+    "default": 60,
+    "hint": "默认 60fps，最高 60fps；30fps 可进一步降低资源占用和视频体积。"
+  },
+  "max_download_mb": {
+    "type": "int",
+    "description": "谱面下载上限 (MB)",
+    "default": 100,
+    "hint": "超过此大小的 .osz 会拒绝下载，防止群友拿你硬盘当公共厕所。"
+  },
+  "download_without_video": {
+    "type": "bool",
+    "description": "下载时移除视频",
+    "default": true,
+    "hint": "向下载镜像请求无视频版本。插件只校验结果，不再改写谱面包。"
+  },
+  "download_without_storyboard": {
+    "type": "bool",
+    "description": "下载时移除 Storyboard",
+    "default": true,
+    "hint": "向下载镜像请求无 Storyboard 版本。插件不在本地删除素材。"
+  },
+  "download_without_background": {
+    "type": "bool",
+    "description": "下载时移除谱面背景",
+    "default": false,
+    "hint": "默认关闭，保留谱面的静态背景图。开启后由下载镜像提供无背景版本。"
+  },
+  "render_timeout_seconds": {
+    "type": "int",
+    "description": "单次渲染超时 (秒)",
+    "default": 600,
+    "hint": "最低 60 秒。谱面较长或机器较慢时可适当调大。"
+  },
+  "cache_retention_days": {
+    "type": "int",
+    "description": "渲染缓存保留天数",
+    "default": 7,
+    "hint": "同一谱面和同一组参数会直接复用视频。超期缓存在插件启动时清理。"
+  },
+  "cache_max_gb": {
+    "type": "int",
+    "description": "渲染缓存上限 (GB)",
+    "default": 5,
+    "hint": "超过上限时优先清理最久没用的视频。"
+  }
+}

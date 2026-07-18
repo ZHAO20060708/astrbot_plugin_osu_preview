@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+previewer_engine/
+plugin_data/
+*.osk
+*.osz
+*.mp4
+*.realm*
+*.db
+*.log

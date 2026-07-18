@@ -1,0 +1,6 @@
+name: astrbot_plugin_osu_preview
+desc: osu! Headless Previewer Plugin
+help: "使用 /preview 渲染谱面；支持引用 .osz、星级选难、分段、队列、取消和视频缓存。"
+version: 1.7.0
+author: ZHAO20060708
+repo: https://github.com/ZHAO20060708/astrbot_plugin_osu_preview
